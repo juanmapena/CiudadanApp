@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiudadanApp | Argentina</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Background Layers -->
+  <div class="bg-grid"></div>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  
+  <div class="particle p1"></div>
+  <div class="particle p2"></div>
+  <div class="particle p3"></div>
+  <div class="particle p4"></div>
+  <div class="particle p5"></div>
+
+  <div class="portal-wrap">
+    
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon"><i class="ph-fill ph-sun"></i></div>
+        <div class="brand-text">Ciudadan<span>App</span></div>
+      </div>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()"><i class="ph ph-sun" id="theme-icon"></i></button>
+    </header>
+
+    <nav class="minimal-nav">
+      <button class="nav-link active" onclick="showSection('inicio', this)">Inicio</button>
+      <button class="nav-link" onclick="showSection('divisas', this)">Divisas</button>
+      <button class="nav-link" onclick="showSection('finanzas', this)">Finanzas</button>
+      <button class="nav-link" onclick="showSection('inflacion', this)">Inflación</button>
+      <button class="nav-link" onclick="showSection('ingresos', this)">Ingresos</button>
+      <button class="nav-link" onclick="showSection('transporte', this)">Vehículos</button>
+      <button class="nav-link" onclick="showSection('tramites', this)">Trámites</button>
+      <button class="nav-link" onclick="showSection('salud', this)">Salud</button>
+    </nav>
+
+    <main class="content-area">
+
+      <!-- INICIO -->
+      <section class="section active" id="sec-inicio">
+        <div class="hero-card glass-card">
+          <h2 class="hero-title">Tu economía diaria,<br><span class="text-gradient">bajo control.</span></h2>
+          <p class="hero-subtitle">Herramientas, cotizaciones en vivo y simuladores legales para Argentina.</p>
+        </div>
+
+        <div class="glass-card feriado-widget mt-4" style="cursor:pointer;" onclick="toggleFeriados()" title="Ver calendario completo">
+          <div class="fw-icon"><i class="ph-fill ph-calendar-star"></i></div>
+          <div class="fw-info">
+            <h3 id="fw-nombre">Buscando...</h3>
+            <p id="fw-fecha">Cargando...</p>
+            <p id="fw-tipo" style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;"></p>
+          </div>
+          <div class="fw-countdown"><span id="fw-dias">-</span><small>DÍAS</small></div>
+        </div>
+        
+        <div id="feriados-list" class="glass-card mt-2" style="display: none; padding: 1.5rem; max-height: 320px; overflow-y: auto;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+            <h4 style="color: var(--accent-base); font-size: 1.1rem;"><i class="ph-fill ph-calendar"></i> Calendario de Feriados</h4>
+            <i class="ph ph-x" style="cursor:pointer; font-size:1.2rem; background:rgba(120,120,120,0.1); border-radius:50%; padding:4px;" onclick="toggleFeriados()"></i>
+          </div>
+          <div id="feriados-container" style="display:flex; flex-direction:column; gap:8px;">Cargando...</div>
+        </div>
+
+        <div class="grid-2 mt-4">
+          <div class="glass-card quick-card" onclick="document.querySelectorAll('.nav-link')[1].click()">
+            <div class="qc-icon bg-accent"><i class="ph-fill ph-bank"></i></div>
+            <div class="qc-text"><h4>Dólar Blue hoy</h4><p id="quick-blue">Cargando...</p></div>
+            <i class="ph ph-arrow-right qc-arrow"></i>
+          </div>
+          <div class="glass-card quick-card" onclick="document.querySelectorAll('.nav-link')[4].click()">
+            <div class="qc-icon bg-success"><i class="ph-fill ph-money"></i></div>
+            <div class="qc-text"><h4>Simulador Monotributo</h4><p>Evitá pasarte de categoría</p></div>
+            <i class="ph ph-arrow-right qc-arrow"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIVISAS -->
+      <section class="section" id="sec-divisas">
+        <div class="section-header">
+          <h2 class="section-title">Tipos de Cambio <span class="tag tag-new">En vivo</span></h2>
+          <p class="section-subtitle" id="dolar-fecha">Conectando...</p>
+        </div>
+        <div class="dolar-grid">
+          <div class="glass-card dolar-card featured" id="card-oficial"><div class="dolar-tipo"><i class="ph-fill ph-bank"></i> Oficial</div><div class="dolar-precio" id="d-oficial">...</div><div class="dolar-var" id="var-oficial">...</div></div>
+          <div class="glass-card dolar-card" id="card-blue"><div class="dolar-tipo"><i class="ph-fill ph-money"></i> Blue</div><div class="dolar-precio" id="d-blue">...</div><div class="dolar-var" id="var-blue">...</div></div>
+          <div class="glass-card dolar-card" id="card-mep"><div class="dolar-tipo"><i class="ph-fill ph-chart-line-up"></i> MEP</div><div class="dolar-precio" id="d-mep">...</div><div class="dolar-var" id="var-mep">...</div></div>
+          <div class="glass-card dolar-card" id="card-ccl"><div class="dolar-tipo"><i class="ph-fill ph-globe-hemisphere-west"></i> CCL</div><div class="dolar-precio" id="d-ccl">...</div><div class="dolar-var" id="var-ccl">...</div></div>
+          <div class="glass-card dolar-card" id="card-tarjeta"><div class="dolar-tipo"><i class="ph-fill ph-credit-card"></i> Tarjeta</div><div class="dolar-precio" id="d-tarjeta">...</div><div class="dolar-var" id="var-tarjeta">Impuestos incl.</div></div>
+          <div class="glass-card dolar-card" id="card-cripto"><div class="dolar-tipo"><i class="ph-fill ph-currency-btc"></i> Cripto</div><div class="dolar-precio" id="d-cripto">...</div><div class="dolar-var" id="var-cripto">...</div></div>
+        </div>
+
+        <!-- NEW: DOLAR PURE -->
+        <div class="glass-card module-card">
+          <div class="module-header">
+            <div class="module-icon bg-success"><i class="ph ph-arrows-left-right"></i></div>
+            <div class="module-title"><h3>Rulo Financiero (Dólar Puré)</h3><p>Comprar MEP y vender Blue (Arbitraje)</p></div>
+          </div>
+          <div class="input-row">
+            <input class="inp" type="number" id="pure-usd" placeholder="Dólares (USD) a arbitrar" value="100" oninput="calcPure()">
+          </div>
+          <div class="result-box" id="pure-result" style="background: linear-gradient(135deg, #0f766e, #042f2e);">
+            <div class="result-label">Ganancia Neta en Pesos</div>
+            <div class="result-value" id="pure-ganancia">$0</div>
+            <div class="result-sub" id="pure-detalle">Calculando comisiones (1% aprox) y brecha actual.</div>
+          </div>
+        </div>
+
+        <div class="glass-card module-card mt-4">
+          <div class="module-header">
+            <div class="module-icon bg-accent"><i class="ph ph-game-controller"></i></div>
+            <div class="module-title"><h3>Consumos Internacionales</h3><p>Calculadora de Streaming, Juegos y exterior</p></div>
+          </div>
+          <div class="input-row"><input class="inp" type="number" id="stream-usd" placeholder="Importe en USD" oninput="calcStreaming()"></div>
+          <div class="result-box" id="stream-result">
+            <div class="result-label">Costo final estimado en tu tarjeta</div>
+            <div class="result-value" id="stream-ars">$0</div>
+            <div class="result-sub">Cotiz. Tarjeta (con imp. PAIS/Ganancias)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINANZAS -->
+      <section class="section" id="sec-finanzas">
+        <div class="section-header">
+          <h2 class="section-title">Finanzas Personales</h2>
+        </div>
+
+        <div class="glass-card module-card">
+          <div class="module-header">
+            <div class="module-icon bg-gold"><i class="ph ph-piggy-bank"></i></div>
+            <div class="module-title"><h3>Rendimientos Diarios</h3><p>Plazo Fijo vs. Billeteras Virtuales</p></div>
+          </div>
+          <div class="input-row">
+            <input class="inp" type="number" id="inv-monto" placeholder="Capital a invertir ($)" oninput="calcInversion()">
+            <input class="inp" type="number" id="inv-dias" placeholder="Días (Ej: 30)" value="30" oninput="calcInversion()" style="max-width:140px;">
+          </div>
+          <div class="detail-box" id="inv-result">
+            <div class="detail-row"><span class="label"><i class="ph-fill ph-bank"></i> Plazo Fijo (TNA ~35%)</span><span class="value text-accent" id="inv-pf">$0</span></div>
+            <div class="detail-row"><span class="label"><i class="ph-fill ph-wallet"></i> Mercado Pago (TNA ~32%)</span><span class="value" id="inv-mp">$0</span></div>
+            <div class="detail-row"><span class="label"><i class="ph-fill ph-credit-card"></i> Personal Pay/Ualá (~34%)</span><span class="value" id="inv-pp">$0</span></div>
+            <div class="detail-row"><span class="label" style="color:var(--gold-text)"><i class="ph-fill ph-credit-card"></i> Naranja X (TNA ~42%)</span><span class="value" id="inv-nx" style="color:var(--gold-text)">$0</span></div>
+          </div>
+        </div>
+
+        <!-- NEW: CUOTAS VS CONTADO -->
+        <div class="glass-card module-card mt-4">
+          <div class="module-header">
+            <div class="module-icon bg-warn"><i class="ph ph-shopping-cart"></i></div>
+            <div class="module-title"><h3>¿Cuotas o Contado?</h3><p>Análisis de inflación para una compra</p></div>
+          </div>
+          <div class="input-row">
+            <input class="inp" type="number" id="cvc-contado" placeholder="Precio Contado ($)" oninput="calcCvc()">
+            <input class="inp" type="number" id="cvc-cuotas" placeholder="Precio Total en Cuotas ($)" oninput="calcCvc()">
+          </div>
+          <div class="input-row">
+            <input class="inp" type="number" id="cvc-cant" placeholder="Cant. Cuotas" value="6" title="Cantidad de meses" oninput="calcCvc()">
+            <input class="inp" type="number" id="cvc-inf" placeholder="Lleva la plata a NX. TNA (%)" value="42" title="TNA de Inversión / Costo de Oportunidad" oninput="calcCvc()">
+          </div>
+          <div class="result-box" id="cvc-result" style="background: linear-gradient(135deg, #b45309, #78350f);">
+            <div class="result-label">Veredicto Matemático</div>
+            <div class="result-value" id="cvc-veredicto" style="font-size:1.8rem; letter-spacing:0;">Cargando...</div>
+            <div class="result-sub" id="cvc-detalle">...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INFLACION -->
+      <section class="section" id="sec-inflacion">
+        <div class="section-header"><h2 class="section-title">Inflación Historica</h2></div>
+        <div class="glass-card module-card">
+          <div class="module-header">
+            <div class="module-icon bg-danger"><i class="ph ph-chart-bar"></i></div>
+            <div class="module-title"><h3>Ajustar valor a precios de hoy</h3></div>
+          </div>
+          <div class="input-row"><input class="inp" type="number" id="inf-monto" placeholder="Monto original ($)" oninput="calcInflacion()"></div>
+          <div class="slider-wrapper">
+            <div class="slider-header"><label>Año de origen</label><span id="inf-anio-label" class="slider-val">2021</span></div>
+            <input class="slider-inp" type="range" min="2019" max="2024" value="2021" id="inf-anio" oninput="document.getElementById('inf-anio-label').textContent=this.value; calcInflacion()">
+            <div class="slider-labels"><span>2019</span><span>2024</span></div>
+          </div>
+          <div class="result-box" id="inf-result">
+            <div class="result-label">Valor ajustado aproximado</div>
+            <div class="result-value" id="inf-valor">$0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INGRESOS -->
+      <section class="section" id="sec-ingresos">
+        <div class="section-header"><h2 class="section-title">Ingresos y AFIP</h2></div>
+
+        <div class="glass-card module-card">
+          <div class="module-header">
+            <div class="module-icon bg-success"><i class="ph ph-money"></i></div>
+            <div class="module-title"><h3>Sueldo Blanco (Referencia)</h3></div>
+          </div>
+          <div class="input-row"><input class="inp" type="number" id="sal-bruto" placeholder="Sueldo bruto pactado ($)" oninput="calcSalario()"></div>
+          <div class="detail-box" id="sal-result">
+            <div class="detail-row"><span class="label">Jubilación (11%)</span><span class="value" id="sal-jub">-$0</span></div>
+            <div class="detail-row"><span class="label">Obra social + Ley (6%)</span><span class="value" id="sal-os">-$0</span></div>
+            <div class="total-row"><span class="label">Neto Estimado</span><span class="value text-success" id="sal-neto">$0</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card module-card mt-4">
+          <div class="module-header">
+            <div class="module-icon bg-accent"><i class="ph ph-gift"></i></div>
+            <div class="module-title"><h3>Calculadora SAC (Aguinaldo)</h3></div>
+          </div>
+          <div class="input-row">
+            <input class="inp" type="number" id="sac-sueldo" placeholder="Mejor sueldo bruto" oninput="calcAguinaldo()">
+            <input class="inp" type="number" id="sac-meses" placeholder="Meses (1-6)" value="6" oninput="calcAguinaldo()" style="max-width:120px;">
+          </div>
+          <div class="result-box" id="sac-result">
+            <div class="result-label">SAC Bruto Proporcional</div>
+            <div class="result-value" id="sac-total">$0</div>
+          </div>
+        </div>
+
+        <!-- NEW: MONOTRIBUTO ADVANCED -->
+        <div class="glass-card module-card mt-4">
+          <div class="module-header">
+            <div class="module-icon bg-warn"><i class="ph ph-buildings"></i></div>
+            <div class="module-title"><h3>Control Monotributo 2024</h3></div>
+          </div>
+          <div class="input-row"><input class="inp" type="number" id="mono-ingreso" placeholder="Facturación anual acumulada ($)" oninput="calcMonotributo()"></div>
+          
+          <div class="detail-box" id="mono-result">
+            <p style="font-size:0.9rem; margin-bottom:10px; font-weight:600;" id="mono-txt-cat">Estás en Categoría A</p>
+            <div style="height:12px; background:rgba(255,255,255,0.05); border-radius:10px; overflow:hidden;">
+              <div id="mono-bar" style="height:100%; width:0%; background:var(--warn-text); transition: width 0.4s ease;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:11px; color:var(--text-muted);">
+              <span>$0</span><span id="mono-limite">Límite: $0</span>
+            </div>
+            <div class="mt-4" style="background:var(--bg-color); padding:10px; border-radius:8px;">
+              <p style="font-size:0.85rem; font-weight:600; color:var(--text-secondary)">Pagarías de cuota mensual: <span id="mono-cuota" style="color:var(--text-primary); font-family:Outfit; float:right;">$0</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW: TRANSPORTE -->
+      <section class="section" id="sec-transporte">
+        <div class="section-header"><h2 class="section-title">Vehículos y Ruta</h2></div>
+        
+        <div class="glass-card module-card">
+          <div class="module-header">
+            <div class="module-icon bg-danger-light text-danger"><i class="ph ph-gas-pump"></i></div>
+            <div class="module-title"><h3>Gasolina y Ruta</h3><p>Calculá cuánto gastás en viaje</p></div>
+          </div>
+          <div class="input-row">
+            <input class="inp" type="number" id="ruta-km" placeholder="Distancia ida y vuelta (KM)" oninput="calcRuta()">
+            <input class="inp" type="number" id="ruta-cons" placeholder="Consumo L/100km" value="8" oninput="calcRuta()">
+          </div>
+          <div class="input-row">
+            <input class="inp" type="number" id="ruta-nafta" placeholder="Precio Nafta ($)" value="1135" oninput="calcRuta()">
+            <input class="inp" type="number" id="ruta-peajes" placeholder="Total Peajes ($)" value="3000" oninput="calcRuta()">
+          </div>
+          <div class="result-box" id="ruta-result" style="background: linear-gradient(135deg, #9f1239, #4c0519);">
+            <div class="result-label">Costo Total del Viaje</div>
+            <div class="result-value" id="ruta-total">$0</div>
+            <div class="result-sub" id="ruta-litros">Consumirías 0 litros.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec-tramites">
+        <div class="section-header"><h2 class="section-title">Trámites Nacionales</h2></div>
+        <div class="grid-2 mt-4">
+          <a href="https://mi.argentina.gob.ar/" target="_blank" class="glass-card quick-card" style="text-decoration:none;">
+            <div class="qc-icon bg-success"><i class="ph-fill ph-identification-card"></i></div>
+            <div class="qc-text"><h4 style="color:var(--text-primary); margin-bottom:2px;">Mi Argentina</h4><p style="font-size:0.85rem; color:var(--text-secondary);">Perfil digital ciudadano</p></div>
+            <i class="ph ph-arrow-up-right qc-arrow"></i>
+          </a>
+          <a href="https://www.anses.gob.ar/consultas/fecha-de-cobro" target="_blank" class="glass-card quick-card" style="text-decoration:none;">
+            <div class="qc-icon bg-accent"><i class="ph-fill ph-calendar-check"></i></div>
+            <div class="qc-text"><h4 style="color:var(--text-primary); margin-bottom:2px;">Cobros ANSES</h4><p style="font-size:0.85rem; color:var(--text-secondary);">Jubilaciones y Asignaciones</p></div>
+            <i class="ph ph-arrow-up-right qc-arrow"></i>
+          </a>
+          <a href="https://www.afip.gob.ar/" target="_blank" class="glass-card quick-card" style="text-decoration:none;">
+            <div class="qc-icon bg-warn"><i class="ph-fill ph-buildings"></i></div>
+            <div class="qc-text"><h4 style="color:var(--text-primary); margin-bottom:2px;">Portal AFIP</h4><p style="font-size:0.85rem; color:var(--text-secondary);">Clave fiscal y facturación</p></div>
+            <i class="ph ph-arrow-up-right qc-arrow"></i>
+          </a>
+          <a href="https://www.argentina.gob.ar/circular" target="_blank" class="glass-card quick-card" style="text-decoration:none;">
+            <div class="qc-icon bg-danger-light text-danger"><i class="ph-fill ph-car"></i></div>
+            <div class="qc-text"><h4 style="color:var(--text-primary); margin-bottom:2px;">RPA Automotor</h4><p style="font-size:0.85rem; color:var(--text-secondary);">Trámites vehiculares</p></div>
+            <i class="ph ph-arrow-up-right qc-arrow"></i>
+          </a>
+        </div>
+      </section>
+      
+      <section class="section" id="sec-salud">
+        <div class="section-header"><h2 class="section-title">Emergencias</h2></div>
+        <div class="stats-grid mt-4">
+          <div class="stat-box"><div class="stat-val text-danger">107</div><div class="stat-label">SAME Ambulance</div></div>
+          <div class="stat-box"><div class="stat-val text-accent">911</div><div class="stat-label">Policía</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--text-muted)">144</div><div class="stat-label">Violencia Género</div></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>CiudadanApp · Diseño 'Antigravity Solarized'</p>
+    </footer>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
